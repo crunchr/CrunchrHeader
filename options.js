@@ -17,27 +17,39 @@ function showStatus(message, isError = false) {
 
 /** Export a snapshot of all profiles as a downloadable JSON file. */
 function exportProfiles() {
-  const state = globalThis.CrunchrHeaderUI.exportState();
-  if (!state) {
+  const headerState = globalThis.CrunchrHeaderUI.exportState();
+  if (!headerState) {
     showStatus('Settings are still loading. Try again in a moment.', true);
     return;
   }
+  // Response rules travel in the same file under "responses".
+  const state = { ...headerState, responses: globalThis.CrunchrResponsesUI.exportState() };
   const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'crunchr-header-profiles.json';
+  link.download = 'crunchr-toolkit-settings.json';
   link.click();
   URL.revokeObjectURL(url);
-  showStatus('Profiles exported.');
+  showStatus('Profiles and response rules exported.');
 }
 
 /** Parse and validate an uploaded backup, then merge or replace profiles. */
 async function importProfiles(file) {
   try {
     const parsed = JSON.parse(await file.text());
-    if (!parsed || !Array.isArray(parsed.profiles)) throw new Error('The file does not contain a profiles array.');
-    const total = await globalThis.CrunchrHeaderUI.importState(parsed, importMode.value);
-    showStatus(`${total} profiles available. Choose a profile and switch the extension on to apply it.`);
+    const hasProfiles = Array.isArray(parsed?.profiles);
+    const hasResponses = Array.isArray(parsed?.responses?.rules);
+    if (!hasProfiles && !hasResponses) throw new Error('The file does not contain profiles or response rules.');
+    const messages = [];
+    if (hasProfiles) {
+      const total = await globalThis.CrunchrHeaderUI.importState(parsed, importMode.value);
+      messages.push(`${total} profiles available. Choose a profile and switch Headers on to apply it.`);
+    }
+    if (hasResponses) {
+      const imported = await globalThis.CrunchrResponsesUI.importState(parsed.responses, importMode.value);
+      messages.push(`${imported} response ${imported === 1 ? 'rule' : 'rules'} imported.`);
+    }
+    showStatus(messages.join(' '));
   } catch (error) {
     showStatus(`Import failed: ${error.message}`, true);
   }

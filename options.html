@@ -3,16 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CrunchrHeader settings</title>
+    <title>Crunchr Toolkit settings</title>
     <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="responses.css" />
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
     <header class="app-header">
       <div>
-        <p class="eyebrow">Full settings</p>
-        <h1>CrunchrHeader</h1>
+        <p id="view-eyebrow" class="eyebrow">Full settings</p>
+        <h1>Crunchr Toolkit</h1>
       </div>
+      <nav class="view-tabs" role="tablist" aria-label="Sections">
+        <button class="view-tab" type="button" role="tab" data-view="headers" aria-selected="true">Headers<span id="headers-tab-dot" class="tab-dot headers-dot" hidden></span></button>
+        <button class="view-tab" type="button" role="tab" data-view="responses" aria-selected="false">Responses<span id="responses-tab-dot" class="tab-dot" hidden></span></button>
+      </nav>
       <div class="options-actions">
         <button id="export-button" class="text-button" type="button">
           Export JSON
@@ -36,14 +41,14 @@
       </div>
     </header>
 
-    <main class="workspace">
+    <main id="headers-view" class="workspace">
       <aside class="sidebar">
         <label class="extension-toggle">
           <span class="extension-toggle-copy">
-            <strong>Extension</strong>
+            <strong>Headers</strong>
             <span id="extension-status">Off</span>
           </span>
-          <input id="extension-enabled" type="checkbox" role="switch" aria-label="Turn extension on" />
+          <input id="extension-enabled" type="checkbox" role="switch" aria-label="Turn header profiles on" />
           <span class="switch-track" aria-hidden="true"></span>
         </label>
         <div class="sidebar-heading">
@@ -145,10 +150,143 @@
         </button>
       </section>
     </main>
+
+    <main id="responses-view" class="workspace" hidden>
+      <aside class="sidebar">
+        <label class="extension-toggle">
+          <span class="extension-toggle-copy">
+            <strong>Responses</strong>
+            <span id="responses-status">Off</span>
+          </span>
+          <input id="responses-enabled" type="checkbox" role="switch" aria-label="Turn response rules on" />
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+        <div class="sidebar-heading">
+          <span>Rules</span>
+          <button
+            id="new-response-rule"
+            class="icon-button"
+            type="button"
+            aria-label="Add response rule"
+          >
+            +
+          </button>
+        </div>
+        <div id="response-rules" class="profile-list"></div>
+      </aside>
+
+      <section id="response-editor" class="editor" hidden>
+        <div class="editor-heading">
+          <label class="name-field">
+            <span>Rule name</span>
+            <input id="response-rule-name" type="text" maxlength="80" autocomplete="off" />
+          </label>
+          <div class="editor-actions">
+            <label class="inline-switch" title="Enable or disable this rule">
+              <input id="response-rule-enabled" type="checkbox" />
+              Enabled
+            </label>
+            <button id="response-move-up" class="text-button" type="button" title="Move rule up">↑</button>
+            <button id="response-move-down" class="text-button" type="button" title="Move rule down">↓</button>
+            <button id="response-duplicate" class="text-button" type="button">Duplicate</button>
+            <button id="response-delete" class="text-button danger" type="button">Delete</button>
+          </div>
+        </div>
+
+        <article class="rule response-card">
+          <h2 class="card-title">Match</h2>
+          <div class="match-row">
+            <select id="response-method" aria-label="HTTP method"></select>
+            <input id="response-url" type="text" spellcheck="false" autocomplete="off" aria-label="URL to match" />
+            <label class="regex-toggle" title="Treat the URL as a regular expression">
+              <input id="response-regex" type="checkbox" />
+              <span>.*</span>
+            </label>
+          </div>
+          <small id="response-url-help" class="field-help"></small>
+        </article>
+
+        <article id="response-output-card" class="rule response-card">
+          <h2 class="card-title">Response</h2>
+          <div class="field-row">
+            <span class="field-label">Status</span>
+            <select id="response-status-mode" aria-label="Status code"></select>
+            <input id="response-status-code" type="number" min="100" max="599" placeholder="418" aria-label="Other status code" />
+            <span id="response-status-text" class="status-text"></span>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Body</span>
+            <select id="response-body-mode" aria-label="Response body">
+              <option value="keep">Keep original</option>
+              <option value="replace">Replace with</option>
+            </select>
+            <span class="spacer"></span>
+            <button id="response-format" class="text-button" type="button">Format JSON</button>
+          </div>
+          <textarea id="response-body" class="body-editor" spellcheck="false" rows="8" aria-label="Response body" placeholder='{ "data": [] }'></textarea>
+          <small id="response-body-hint" class="field-help"></small>
+        </article>
+
+        <article class="rule response-card">
+          <h2 class="card-title">Behavior</h2>
+          <div class="option-row">
+            <label class="option-check">
+              <input id="response-skip-server" type="checkbox" />
+              <span><strong>Don’t call the server</strong><small>Serve this response directly, even when the API is down or not built yet.</small></span>
+            </label>
+          </div>
+          <div class="option-row">
+            <label class="option-check">
+              <input id="response-delay-enabled" type="checkbox" />
+              <span><strong>Delay</strong><small>Wait before the request continues, to test loading states.</small></span>
+            </label>
+            <span class="option-input">
+              <input id="response-delay" type="number" min="0" max="120000" step="250" aria-label="Delay in milliseconds" />
+              ms
+            </span>
+          </div>
+          <div class="option-row">
+            <label class="option-check">
+              <input id="response-fail-enabled" type="checkbox" />
+              <span><strong>Fail request</strong><small>The request errors as if the network failed. No response is returned.</small></span>
+            </label>
+            <span class="option-input">
+              <select id="response-fail-reason" aria-label="Failure type"></select>
+            </span>
+          </div>
+        </article>
+
+        <p id="response-errors" class="validation-errors" role="alert" hidden></p>
+
+        <section id="response-activity" class="activity">
+          <div class="rules-heading">
+            <div>
+              <strong>Activity on this tab</strong>
+              <span id="activity-count"></span>
+            </div>
+            <button id="activity-clear" class="text-button activity-clear" type="button" hidden>Clear</button>
+          </div>
+          <ol id="activity-list" class="activity-list"></ol>
+          <p id="activity-empty" class="activity-empty">Nothing modified on this tab yet.</p>
+        </section>
+
+        <footer class="editor-footer">
+          <span id="response-save-status" role="status">Changes save automatically</span>
+        </footer>
+      </section>
+
+      <section id="response-empty" class="empty-state" hidden>
+        <strong>Create a response rule to get started</strong>
+        <span>Change a status code or body, mock an endpoint, or delay or fail an API request.</span>
+        <button id="response-empty-add" class="primary-button" type="button">Create rule</button>
+      </section>
+    </main>
     <p id="import-status" class="import-status" role="status" hidden></p>
 
     <script src="shared.js"></script>
     <script src="popup.js"></script>
+    <script src="responses-shared.js"></script>
+    <script src="responses-ui.js"></script>
     <script src="options.js"></script>
   </body>
 </html>

@@ -73,7 +73,7 @@ function renderProfiles() {
   elements.extensionEnabled.checked = state.enabled;
   elements.extensionEnabled.setAttribute(
     "aria-label",
-    state.enabled ? "Turn extension off" : "Turn extension on",
+    state.enabled ? "Turn header profiles off" : "Turn header profiles on",
   );
   elements.extensionStatus.textContent = state.enabled ? "On" : "Off";
   state.profiles.forEach((profile) => {
@@ -368,7 +368,7 @@ async function activateProfile(profileId) {
   // Start permission negotiation directly from the profile radio gesture.
   const accessRequest = state.enabled ? ensureProfileAccess(profile) : null;
   // Selecting a profile while switched off only remembers the choice. Site
-  // access is requested when the user turns the extension on.
+  // access is requested when the user turns headers on.
   if (!state.enabled) {
     const previousActiveProfileId = state.activeProfileId;
     state.activeProfileId = profileId;
@@ -377,7 +377,7 @@ async function activateProfile(profileId) {
       selectedProfileId = profileId;
       renderProfiles();
       renderEditor();
-      markSaved("Profile selected — extension is off");
+      markSaved("Profile selected — headers are off");
     } catch (error) {
       state.activeProfileId = previousActiveProfileId;
       showErrors([error.message]);
@@ -429,7 +429,7 @@ async function setExtensionEnabled(enabled) {
     await persistState(true);
     renderProfiles();
     renderEditor();
-    markSaved(enabled ? "Extension is on" : "Extension is off");
+    markSaved(enabled ? "Headers are on" : "Headers are off");
   } catch (error) {
     state.enabled = previousEnabled;
     renderProfiles();

@@ -1,0 +1,12 @@
+{
+  "responses": {
+    "enabled": false,
+    "rules": [
+      { "name": "Todo 1 → 500", "urlPattern": "jsonplaceholder.typicode.com/todos/1", "status": 500 },
+      { "name": "Empty posts", "urlPattern": "/posts?userId=1", "body": "[]" },
+      { "name": "Mock new endpoint", "method": "POST", "urlPattern": "/crunchr-new-endpoint", "skipServer": true, "status": 201, "body": "{\n  \"id\": 42,\n  \"source\": \"Crunchr Toolkit mock\"\n}" },
+      { "name": "Slow user", "urlPattern": "/users/1", "delayMs": 2000 },
+      { "name": "Comments offline", "urlPattern": "/comments/1", "fail": "Failed" }
+    ]
+  }
+}

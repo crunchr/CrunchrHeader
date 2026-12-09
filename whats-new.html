@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What’s new in Crunchr Toolkit</title>
+    <link rel="stylesheet" href="whats-new.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="" width="28" height="28" />
+        <span>Crunchr Toolkit</span>
+      </div>
+      <span id="version" class="version">Updated</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Extension updated</p>
+        <h1>CrunchrHeader is now <span class="name">Crunchr Toolkit</span></h1>
+        <p class="lead">
+          It still switches header profiles, and now it can change API responses too.
+          That’s why it got a new name. Your profiles and settings are kept.
+        </p>
+      </section>
+
+      <section class="feature">
+        <div class="feature-copy">
+          <span class="tag responses">New</span>
+          <h2>Change what the API answers</h2>
+          <ul>
+            <li>Set a different <strong>status code</strong>, like 404 or 500.</li>
+            <li><strong>Replace the body</strong> with your own JSON.</li>
+            <li><strong>Don’t call the server</strong> to mock an endpoint that is down or not built yet.</li>
+            <li><strong>Delay</strong> a request to test loading states, or make it <strong>fail</strong>.</li>
+          </ul>
+        </div>
+        <img class="shot" src="whats-new/responses.webp" width="780" height="600" alt="The Responses tab with a mock rule for the stories menu endpoint" />
+      </section>
+
+      <section class="feature reverse">
+        <div class="feature-copy">
+          <span class="tag responses">New</span>
+          <h2>See what was changed</h2>
+          <ul>
+            <li>The orange <strong>badge</strong> counts modified responses on the current tab.</li>
+            <li><strong>Activity on this tab</strong> lists them; click one to edit its rule.</li>
+            <li>DevTools shows the modified response, with an <code>x-crunchr-toolkit-rule</code> header naming the rule.</li>
+          </ul>
+        </div>
+        <img class="shot" src="whats-new/activity.webp" width="780" height="600" alt="The activity list showing mocked, failed, delayed and modified requests" />
+      </section>
+
+      <section class="feature">
+        <div class="feature-copy">
+          <span class="tag headers">Same as before</span>
+          <h2>Headers work as you know them</h2>
+          <ul>
+            <li>Your profiles are where you left them.</li>
+            <li>The on/off switch is now called <strong>Headers</strong>.</li>
+            <li>A blue dot on the tab shows when a profile is applied, an orange one when response rules are.</li>
+          </ul>
+        </div>
+        <img class="shot" src="whats-new/headers.webp" width="780" height="600" alt="The Headers tab with the Admin, Alice and Bob profiles" />
+      </section>
+
+      <aside class="notice">
+        <strong>Good to know</strong>
+        <p>
+          While response rules are on, Chrome shows <em>“Crunchr Toolkit started debugging this browser”</em>.
+          That bar is your reminder that responses are not real. Choose <strong>Cancel</strong> on it, or switch
+          Responses off, to stop. This is also why Chrome asked you to approve a new permission.
+        </p>
+      </aside>
+    </main>
+
+    <script src="whats-new.js"></script>
+  </body>
+</html>

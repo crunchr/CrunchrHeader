@@ -24,8 +24,10 @@ async function updateToolbar(state) {
   await chrome.action.setBadgeText({ text: isApplied ? 'ON' : '' });
   await chrome.action.setBadgeBackgroundColor({ color: '#2563eb' });
   await chrome.action.setTitle({
-    title: isApplied ? `CrunchrHeader — ${activeProfile.name}` : 'CrunchrHeader — off',
+    title: isApplied ? `Crunchr Toolkit — ${activeProfile.name}` : 'Crunchr Toolkit — off',
   });
+  // Response activity gives some tabs their own copy of this tooltip.
+  if (typeof ResponseEngine !== 'undefined') await ResponseEngine.refreshTitles();
 }
 
 /** Rebuild Chrome's dynamic rules from the last saved state. */
